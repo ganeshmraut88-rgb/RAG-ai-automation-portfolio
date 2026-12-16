@@ -40,9 +40,9 @@ Hands-on workflow implementation and testing.
 - Managing conversational memory.
 
 ## Project Assets
-- Workflow JSON
-- Workflow screenshots
-- Chat execution results
+- [n8n workflow JSON](rag-chat-agent-workflow.json)
+- [Chat workflow screenshot](../../assets/screenshots/rag-chat-workflow.png)
+- [Successful chat execution](../../assets/screenshots/rag-chat-agent-success.png)
 
 ## Execution Evidence
 

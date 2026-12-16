@@ -1,5 +1,7 @@
 # AI & Automation Portfolio
 
+[![Validate n8n workflows](https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio/actions/workflows/validate-n8n-workflows.yml/badge.svg)](https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio/actions/workflows/validate-n8n-workflows.yml)
+
 Welcome to my hands-on portfolio showcasing projects in Generative AI, RAG, Agentic AI and workflow automation.
 
 I am a Product Manager exploring practical AI solutions by combining product thinking, business problem-solving and technology.
@@ -18,6 +20,8 @@ Built an automated pipeline to:
 
 [View Project →](Project-01-RAG-Ingestion/README.md)
 
+**Prototype:** [View the n8n ingestion workflow](Project-01-RAG-Ingestion/rag-ingestion-workflow.json)
+
 ### 02. RAG Chat Agent
 
 **Technologies:** n8n | Google Gemini | Supabase
@@ -29,6 +33,8 @@ Built an AI-powered assistant that:
 - Maintains conversational memory.
 
 [View Project →](Project-02-RAG-Chat-Agent/README.md)
+
+**Prototype:** [View the n8n chat agent workflow](Project-02-RAG-Chat-Agent/rag-chat-agent-workflow.json)
 
 ## Technology Stack
 

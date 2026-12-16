@@ -33,9 +33,9 @@ Successfully executed the ingestion automation.
 - Storing and retrieving document knowledge.
 
 ## Project Assets
-- Workflow JSON: To be added
-- Execution screenshots: To be added
-- Architecture diagram: To be added
+- [n8n workflow JSON](rag-ingestion-workflow.json)
+- [Ingestion workflow screenshot](../../assets/screenshots/rag-ingestion-workflow.png)
+- [Supabase output screenshot](../../assets/screenshots/supabase-output.png)
 
 ## Screenshots
 

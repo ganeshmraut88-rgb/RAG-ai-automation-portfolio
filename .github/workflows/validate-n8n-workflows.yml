@@ -1,0 +1,47 @@
+name: Validate n8n workflows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate workflow JSON
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          const files = [
+            'Project-01-RAG-Ingestion/rag-ingestion-workflow.json',
+            'Project-02-RAG-Chat-Agent/rag-chat-agent-workflow.json',
+          ];
+
+          for (const file of files) {
+            const workflow = JSON.parse(fs.readFileSync(file, 'utf8'));
+            if (!Array.isArray(workflow.nodes) || workflow.nodes.length === 0) {
+              throw new Error(`${file} must contain at least one node`);
+            }
+            if (!workflow.connections || typeof workflow.connections !== 'object') {
+              throw new Error(`${file} must contain workflow connections`);
+            }
+            const names = workflow.nodes.map((node) => node.name);
+            if (names.some((name) => typeof name !== 'string' || name.length === 0)) {
+              throw new Error(`${file} contains a node without a name`);
+            }
+            if (new Set(names).size !== names.length) {
+              throw new Error(`${file} contains duplicate node names`);
+            }
+            console.log(`Validated ${file}`);
+          }
+          NODE
