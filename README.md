@@ -2,6 +2,8 @@
 
 [![Validate n8n workflows](https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio/actions/workflows/validate-n8n-workflows.yml/badge.svg)](https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio/actions/workflows/validate-n8n-workflows.yml)
 
+[View the live portfolio prototype](https://ganeshmraut88-rgb.github.io/RAG-ai-automation-portfolio/)
+
 Welcome to my hands-on portfolio showcasing projects in Generative AI, RAG, Agentic AI and workflow automation.
 
 I am a Product Manager exploring practical AI solutions by combining product thinking, business problem-solving and technology.
