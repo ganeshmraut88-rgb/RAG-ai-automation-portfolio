@@ -69,6 +69,7 @@
         <a class="brand" href="#">GANESH RAUT · PORTFOLIO</a>
         <div class="navlinks">
           <a href="#about">About</a>
+          <a href="#brief">Project brief</a>
           <a href="#projects">Projects</a>
           <a href="#skills">Technology</a>
           <a href="#contact">Contact</a>
@@ -97,7 +98,8 @@
             <h2>About me</h2>
             <p class="sub">Product thinking meets hands-on technology.</p>
           </div>
-          <p class="sub">I focus on identifying business problems, translating them into clear product requirements and exploring practical AI-powered solutions. This repository captures my learning and implementation work through working automation projects.</p>
+          <p class="sub">I’m a Product Manager exploring how Generative AI, RAG, and automation can solve practical user and business problems. I focus on understanding needs, shaping them into clear product requirements, and translating ideas into useful solutions.</p>
+          <p class="sub">This portfolio reflects my hands-on learning—from outlining a product problem to building and documenting working AI workflow prototypes. I’m particularly interested in making AI experiences useful, grounded in relevant information, and designed around real user needs.</p>
         </div>
         <div class="card">
           <h2>Areas of interest</h2>
@@ -107,6 +109,33 @@
             <li>Workflow and business process automation</li>
             <li>AI product discovery and problem solving</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="brief">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Project brief</h2>
+          <p class="sub">An end-to-end RAG prototype for finding answers in a collection of documents.</p>
+        </div>
+        <div class="two-col">
+          <article class="card">
+            <h2>The problem</h2>
+            <p class="sub">People need a practical way to find answers in their own documents without manually searching files or relying on an AI model's general knowledge.</p>
+            <h2>Objective</h2>
+            <p class="sub">Make document content searchable and support question answering grounded in the retrieved information.</p>
+            <h2>Intended users</h2>
+            <p class="sub">Individuals or teams who need to ask questions about a private collection of documents.</p>
+          </article>
+          <article class="card">
+            <h2>Proposed solution</h2>
+            <p class="sub">An n8n workflow retrieves documents from Google Drive, extracts and chunks text, creates embeddings with Google Gemini, and stores them in Supabase. A chat agent retrieves relevant chunks to answer questions and support follow-ups.</p>
+            <h2>Success criteria</h2>
+            <p class="sub">Documents can be ingested, relevant content can be retrieved, and the agent either answers from that content or clearly says when it is insufficient.</p>
+            <h2>Scope</h2>
+            <p class="sub">This is a working portfolio prototype. Production deployment, access control, monitoring, and evaluation at scale are outside the current scope.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -177,7 +206,7 @@
       <div class="wrap">
         <div class="card">
           <h2>Explore my work</h2>
-          <p class="sub">For project details, workflow files and implementation notes, visit the GitHub repository.</p>
+          <p class="sub">This portfolio repository brings together project briefs, n8n workflow prototypes, implementation evidence, and the source for this website. The workflows require your own service credentials to run.</p>
           <div class="actions">
             <a class="btn" href="https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio" target="_blank" rel="noopener">GitHub portfolio</a>
           </div>
