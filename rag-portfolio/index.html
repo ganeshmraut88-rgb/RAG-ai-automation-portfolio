@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="A hands-on portfolio showcasing Generative AI, RAG, Agentic AI and workflow automation projects." />
+  <title>RAG Portfolio | Generative AI & Workflow Automation</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#111a2e;--panel2:#15223b;--line:#253653;--text:#eef4ff;--muted:#9aa9c2;--cyan:#64d8d2;--blue:#80aaff;--purple:#b7a1ff;--green:#67ddb0;--orange:#ffad70;--radius:20px;--shadow:0 20px 60px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,rgba(71,105,185,.18),transparent 34%),radial-gradient(ellipse at 5% 25%,rgba(80,206,188,.10),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(154,169,194,.14);position:sticky;top:0;background:rgba(11,16,32,.82);backdrop-filter:blur(18px);z-index:20}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.2px}.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07111e;font-size:18px;font-weight:900}.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--text)}.nav-cta{border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13px;color:var(--text)}
+    .hero{padding:92px 0 74px;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--cyan);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750}.pulse{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 0 5px rgba(103,221,176,.12)}h1{font-size:clamp(42px,6vw,68px);line-height:1.06;letter-spacing:-2.8px;margin:20px 0 22px;max-width:700px}h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{color:var(--muted);font-size:17px;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:12px;font-size:14px;font-weight:700;border:1px solid var(--line);transition:.2s}.btn.primary{background:linear-gradient(100deg,#67d9cd,#8aafff);color:#081323;border:0}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.hero-note{display:flex;gap:20px;margin-top:34px;color:var(--muted);font-size:12px;flex-wrap:wrap}.hero-note b{color:var(--text);font-size:14px;display:block}
+    .architecture{background:linear-gradient(145deg,rgba(25,42,70,.95),rgba(14,22,40,.95));border:1px solid #2b4164;border-radius:24px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.architecture:before{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-90px;background:rgba(100,216,210,.12);filter:blur(8px);border-radius:50%}.arch-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;font-size:13px;color:var(--muted)}.live{color:var(--green);font-size:11px;border:1px solid rgba(103,221,176,.25);background:rgba(103,221,176,.08);padding:5px 9px;border-radius:20px}.flow-stack{display:grid;gap:12px;position:relative}.flow-row{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:6px;align-items:center}.flow-node{min-height:78px;background:rgba(17,26,46,.9);border:1px solid #30496e;border-radius:14px;padding:12px 9px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;font-size:12px;font-weight:700}.flow-node small{color:var(--muted);font-size:10px;font-weight:500}.flow-icon{font-size:19px}.arrow{text-align:center;color:var(--cyan);font-size:20px}.flow-caption{text-align:center;color:var(--muted);font-size:11px;margin-top:14px}.arch-bottom{display:flex;justify-content:space-between;margin-top:22px;border-top:1px solid rgba(154,169,194,.15);padding-top:17px;color:var(--muted);font-size:11px}.arch-bottom strong{display:block;color:var(--text);font-size:14px}
+    section{padding:78px 0}.section-top{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}.kicker{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--cyan);font-weight:800}.section-title{font-size:clamp(28px,4vw,40px);letter-spacing:-1.4px;line-height:1.15;margin:10px 0 0}.section-desc{max-width:500px;color:var(--muted);font-size:14px;margin:0}.overview-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{background:linear-gradient(145deg,rgba(20,32,55,.92),rgba(15,24,42,.94));border:1px solid var(--line);border-radius:var(--radius);padding:25px}.panel h3{margin:0 0 10px;font-size:18px}.panel p{color:var(--muted);font-size:14px;margin:0}.problem-quote{font-size:22px!important;line-height:1.4;color:var(--text)!important;letter-spacing:-.4px}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini-stat{padding:17px;border-radius:15px;background:rgba(8,15,29,.55);border:1px solid rgba(154,169,194,.12)}.mini-stat strong{display:block;font-size:17px}.mini-stat span{font-size:11px;color:var(--muted)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.step{padding:19px;background:rgba(17,26,46,.72);border:1px solid var(--line);border-radius:16px;min-height:152px}.step-num{width:28px;height:28px;border-radius:9px;background:rgba(100,216,210,.12);color:var(--cyan);display:grid;place-items:center;font-size:12px;font-weight:800;margin-bottom:13px}.step h4{margin:0 0 6px;font-size:14px}.step p{margin:0;color:var(--muted);font-size:12px}
+    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.project{background:linear-gradient(145deg,rgba(20,32,55,.95),rgba(14,22,40,.96));border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}.project-image{padding:13px;background:#e9eef6;position:relative}.project-image img{display:block;width:100%;border-radius:10px;aspect-ratio:16/9;object-fit:cover;object-position:top}.project-body{padding:24px}.project-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.project h3{font-size:22px;letter-spacing:-.6px;margin:10px 0}.project p{color:var(--muted);font-size:13px;margin:0 0 15px}.project ul{padding-left:18px;margin:0;color:#c7d2e5;font-size:13px}.project li{margin:6px 0}.tags{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.tag{font-size:10px;padding:5px 9px;border-radius:30px;background:rgba(128,170,255,.1);color:#b8cbff;border:1px solid rgba(128,170,255,.18)}.project-links{display:flex;gap:15px;flex-wrap:wrap;border-top:1px solid rgba(154,169,194,.15);padding-top:16px;margin-top:18px;font-size:12px;font-weight:750}.project-links a{color:var(--cyan)}.project-links a:hover{text-decoration:underline}
+    .evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.evidence{background:rgba(17,26,46,.75);border:1px solid var(--line);border-radius:18px;padding:16px}.evidence img{width:100%;display:block;border-radius:10px;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#e9eef6}.evidence h4{margin:13px 0 3px;font-size:14px}.evidence p{margin:0;color:var(--muted);font-size:12px}
+    .demo-wrap{display:grid;grid-template-columns:.86fr 1.14fr;gap:20px;align-items:stretch}.demo-info{padding:26px}.demo-info h3{font-size:22px;margin:0 0 10px}.demo-info p{font-size:13px;color:var(--muted)}.demo-tip{font-size:12px;color:#c0d0e8;background:rgba(128,170,255,.08);border:1px solid rgba(128,170,255,.18);padding:12px 14px;border-radius:12px;margin-top:20px}.chatbox{background:#f4f7fb;color:#182339;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:420px}.chat-head{padding:16px 19px;background:#fff;border-bottom:1px solid #e5eaf1;display:flex;align-items:center;justify-content:space-between}.chat-brand{font-size:13px;font-weight:800;display:flex;gap:10px;align-items:center}.chat-brand i{width:28px;height:28px;background:#e1faf5;border-radius:9px;display:grid;place-items:center;font-style:normal;color:#159b88}.chat-status{font-size:10px;color:#168d70}.messages{padding:20px;display:flex;flex-direction:column;gap:13px;flex:1}.bubble{max-width:88%;border-radius:14px;padding:12px 14px;font-size:12px;line-height:1.55}.bubble.bot{background:#fff;border:1px solid #e3e9f0;align-self:flex-start}.bubble.user{background:#dceaff;align-self:flex-end}.bubble small{display:block;color:#8190a5;font-size:9px;margin-bottom:5px}.source{display:inline-block;margin-top:8px;color:#168d70;font-size:10px;font-weight:750}.chat-form{display:flex;gap:8px;padding:14px;background:#fff;border-top:1px solid #e5eaf1}.chat-form input{flex:1;min-width:0;border:1px solid #dce3ed;border-radius:11px;padding:12px;color:#182339;font:inherit;font-size:12px;outline:none}.chat-form input:focus{border-color:#5bbfb5}.chat-form button{border:0;border-radius:11px;background:#172b45;color:#fff;padding:0 17px;font-weight:750;cursor:pointer}.suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:0 20px 15px;background:#f4f7fb}.suggestions button{border:1px solid #dce4ed;border-radius:30px;background:#fff;color:#46566d;padding:6px 10px;font-size:10px;cursor:pointer}
+    .stack{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}.stack-item{border:1px solid var(--line);border-radius:15px;background:rgba(17,26,46,.68);padding:18px 12px;text-align:center}.stack-icon{font-size:22px}.stack-item strong{display:block;margin-top:8px;font-size:12px}.stack-item span{font-size:10px;color:var(--muted)}.scope{display:grid;grid-template-columns:1fr 1fr;gap:16px}.scope ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:13px}.scope li{margin:7px 0}.footer{border-top:1px solid rgba(154,169,194,.14);padding:30px 0 42px;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{color:var(--cyan)}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px;gap:35px}.overview-grid,.demo-wrap{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.project-grid{grid-template-columns:1fr}.section-top{display:block}.section-desc{margin-top:14px}.stack{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:560px){.container{width:min(100% - 28px,1160px)}.nav{height:65px}.navlinks{display:none}.hero{padding:54px 0}.hero-copy{font-size:15px}h1{letter-spacing:-1.7px}.flow-row{grid-template-columns:1fr 15px 1fr 15px 1fr;gap:2px}.flow-node{font-size:10px;min-height:72px;padding:7px 3px}.flow-node small{font-size:8px}.arrow{font-size:14px}.architecture{padding:17px}.steps{grid-template-columns:1fr 1fr;gap:9px}.step{padding:14px;min-height:160px}.evidence-grid,.scope{grid-template-columns:1fr}.stack{grid-template-columns:repeat(2,1fr)}section{padding:58px 0}.project-body{padding:19px}.mini-grid{gap:8px}.mini-stat{padding:12px}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;width:min(1160px,calc(100% - 40px))">
+      <a class="brand" href="#top"><span class="brand-mark">✳</span><span>Ganesh Raut <span style="color:var(--muted);font-weight:500">/ AI Portfolio</span></span></a>
+      <div class="navlinks"><a href="#overview">Overview</a><a href="#projects">Projects</a><a href="#demo">Live demo</a><a href="#stack">Tech stack</a></div>
+      <a class="nav-cta" href="https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </nav>
+  <main id="top">
+    <div class="container hero">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> Generative AI · RAG · Agentic AI</div>
+        <h1>Turning documents into <span>answers.</span></h1>
+        <p class="hero-copy">A hands-on portfolio exploring practical AI solutions through product thinking, business problem-solving and workflow automation. This project demonstrates an end-to-end document assistant built with n8n, Google Gemini and Supabase.</p>
+        <div class="actions"><a class="btn primary" href="#projects">Explore the projects <span>↘</span></a><a class="btn" href="https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio" target="_blank" rel="noreferrer">View GitHub repository ↗</a></div>
+        <div class="hero-note"><div><b>02</b> connected workflows</div><div><b>End-to-end</b> RAG prototype</div><div><b>Product-led</b> approach</div></div>
+      </div>
+      <div class="architecture">
+        <div class="arch-head"><span>RAG SYSTEM · HIGH-LEVEL VIEW</span><span class="live">● Prototype built</span></div>
+        <div class="flow-stack">
+          <div class="flow-row">
+            <div class="flow-node"><span class="flow-icon">▤</span>Google Drive<small>Source documents</small></div><div class="arrow">→</div>
+            <div class="flow-node"><span class="flow-icon">⚙</span>n8n ingestion<small>Extract · split · embed</small></div><div class="arrow">→</div>
+            <div class="flow-node"><span class="flow-icon">◈</span>Supabase<small>Vector knowledge store</small></div>
+          </div>
+          <div style="text-align:center;color:var(--muted);font-size:20px;line-height:1">⋮</div>
+          <div class="flow-row">
+            <div class="flow-node"><span class="flow-icon">▢</span>User question<small>Natural language</small></div><div class="arrow">→</div>
+            <div class="flow-node"><span class="flow-icon">✦</span>Gemini RAG agent<small>Retrieve · reason · respond</small></div><div class="arrow">→</div>
+            <div class="flow-node"><span class="flow-icon">☷</span>Grounded answer<small>With conversation memory</small></div>
+          </div>
+        </div>
+        <div class="flow-caption">Two workflows work together: prepare the knowledge, then retrieve it at question time.</div>
+        <div class="arch-bottom"><div><strong>01 · Ingestion</strong>Google Drive → Supabase</div><div><strong>02 · Retrieval</strong>Question → Answer</div></div>
+      </div>
+    </div>
+
+    <section id="overview">
+      <div class="container">
+        <div class="section-top"><div><div class="kicker">01 / Product overview</div><h2 class="section-title">Make private knowledge<br>easy to discover.</h2></div><p class="section-desc">A document-based assistant that helps individuals and teams find answers in their own files—without manually searching through folders or relying only on a model's general knowledge.</p></div>
+        <div class="overview-grid">
+          <div class="panel"><div class="kicker">The problem</div><p class="problem-quote">“Finding one useful answer in a collection of documents can take longer than the work itself.”</p><p style="margin-top:15px">The prototype turns document content into searchable knowledge. Users ask questions in plain language, and the assistant retrieves relevant passages before generating a response.</p></div>
+          <div class="panel"><h3>What the prototype demonstrates</h3><div class="mini-grid"><div class="mini-stat"><strong>Ingest</strong><span>Collect and extract files</span></div><div class="mini-stat"><strong>Prepare</strong><span>Chunk text and create embeddings</span></div><div class="mini-stat"><strong>Retrieve</strong><span>Find relevant document chunks</span></div><div class="mini-stat"><strong>Respond</strong><span>Answer with conversational context</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:10px">
+      <div class="container">
+        <div class="section-top"><div><div class="kicker">How it works</div><h2 class="section-title">From a file to a useful answer.</h2></div><p class="section-desc">The solution separates document preparation from question answering. This keeps the knowledge preparation process reusable across multiple conversations.</p></div>
+        <div class="steps">
+          <div class="step"><div class="step-num">01</div><h4>Collect documents</h4><p>n8n lists files from the selected Google Drive folder and filters out folders.</p></div>
+          <div class="step"><div class="step-num">02</div><h4>Extract & prepare</h4><p>Files are downloaded, text is extracted, split into chunks and enriched with metadata.</p></div>
+          <div class="step"><div class="step-num">03</div><h4>Store embeddings</h4><p>Google Gemini creates embeddings, which are inserted into the Supabase vector store.</p></div>
+          <div class="step"><div class="step-num">04</div><h4>Retrieve & answer</h4><p>The chat agent retrieves relevant chunks and uses Gemini plus memory to respond.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-top"><div><div class="kicker">02 / Projects</div><h2 class="section-title">The two connected workflows.</h2></div><p class="section-desc">Built in n8n, with Google Drive as the document source, Gemini for embeddings and language generation, and Supabase as the vector database.</p></div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-image"><img src="assets/ingestion-workflow.webp" alt="n8n workflow showing Google Drive ingestion, extraction, text splitting, Gemini embeddings and Supabase insertion" /></div>
+            <div class="project-body">
+              <div class="project-meta"><span>Project 01</span><span>Knowledge preparation</span></div>
+              <h3>RAG Ingestion Automation</h3>
+              <p>An automated pipeline that prepares documents and makes their content searchable in Supabase.</p>
+              <ul><li>Collect documents from Google Drive.</li><li>Download files and extract document text.</li><li>Attach file metadata and split content into chunks.</li><li>Generate Gemini embeddings and insert them into Supabase.</li></ul>
+              <div class="tags"><span class="tag">n8n</span><span class="tag">Google Drive</span><span class="tag">Google Gemini</span><span class="tag">Supabase</span></div>
+              <div class="project-links"><a href="https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio/blob/main/Project-01-RAG-Ingestion/README.md" target="_blank" rel="noreferrer">View project README ↗</a><a href="https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio/blob/main/Project-01-RAG-Ingestion/rag-ingestion-workflow.json" target="_blank" rel="noreferrer">Workflow JSON ↗</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-image"><img src="assets/chat-agent-workflow.webp" alt="n8n workflow showing a chat trigger connected to a RAG agent, Gemini model, window buffer memory and Supabase vector retrieval" /></div>
+            <div class="project-body">
+              <div class="project-meta"><span>Project 02</span><span>Question answering</span></div>
+              <h3>RAG Chat Agent</h3>
+              <p>A conversational assistant that searches the ingested knowledge and responds to natural-language questions.</p>
+              <ul><li>Receive questions through an n8n chat trigger.</li><li>Use a Gemini-powered RAG agent to understand the request.</li><li>Retrieve relevant document chunks from Supabase.</li><li>Maintain conversational context with window buffer memory.</li></ul>
+              <div class="tags"><span class="tag">n8n AI Agent</span><span class="tag">Gemini</span><span class="tag">Supabase Vector Store</span><span class="tag">Memory</span></div>
+              <div class="project-links"><a href="https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio/blob/main/Project-02-RAG-Chat-Agent/README.md" target="_blank" rel="noreferrer">View project README ↗</a><a href="https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio/blob/main/Project-02-RAG-Chat-Agent/rag-chat-agent-workflow.json" target="_blank" rel="noreferrer">Workflow JSON ↗</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-top"><div><div class="kicker">Build evidence</div><h2 class="section-title">A look inside the working prototype.</h2></div><p class="section-desc">Screenshots from the actual n8n executions and Supabase table included as implementation evidence.</p></div>
+        <div class="evidence-grid">
+          <div class="evidence"><img src="assets/chat-demo.webp" alt="RAG chat execution showing a question, retrieved resume content and generated answer"/><h4>Chat agent — retrieval result</h4><p>Example question answered using content retrieved from the uploaded resume.</p></div>
+          <div class="evidence"><img src="assets/supabase-table.webp" alt="Supabase documents table with content, metadata and embedding columns"/><h4>Supabase — vector knowledge store</h4><p>Document chunks are stored with metadata and embedding values in the documents table.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="container">
+        <div class="section-top"><div><div class="kicker">03 / Experience concept</div><h2 class="section-title">Ask your documents.</h2></div><p class="section-desc">A small front-end interaction to demonstrate the intended chat experience. It is a portfolio simulation and is not connected to the live n8n workflow.</p></div>
+        <div class="demo-wrap">
+          <div class="panel demo-info"><h3>Grounded answers, not guesswork.</h3><p>The intended experience lets users ask questions about their uploaded documents. The live n8n chat workflow handles retrieval and response generation.</p><p>For this static HTML prototype, sample questions return clearly labelled demo responses based on the execution screenshot and project brief.</p><div class="demo-tip">Prototype note: To make this chat live, connect the form to the published n8n Chat Trigger endpoint and configure the required access controls.</div></div>
+          <div class="chatbox">
+            <div class="chat-head"><div class="chat-brand"><i>✦</i><span>Document Assistant<br><small style="font-weight:500;color:#8090a5">RAG prototype experience</small></span></div><span class="chat-status">● Demo mode</span></div>
+            <div class="messages" id="messages" aria-live="polite"><div class="bubble bot"><small>ASSISTANT · SAMPLE RESPONSE</small>Hello! Ask a question about the sample resume knowledge base. Try one of the suggested questions below.</div></div>
+            <div class="suggestions"><button type="button" data-question="What is the experience from 2018 to 2024?">Experience 2018–2024</button><button type="button" data-question="Which technologies are used in this RAG project?">Project technologies</button><button type="button" data-question="How does the RAG workflow work?">How RAG works</button></div>
+            <form class="chat-form" id="chatForm"><input id="question" type="text" placeholder="Ask a question about the documents..." autocomplete="off" aria-label="Ask a question"/><button type="submit">Ask ↗</button></form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="container">
+        <div class="section-top"><div><div class="kicker">04 / Technology</div><h2 class="section-title">The tools behind the solution.</h2></div><p class="section-desc">A practical combination of AI models, workflow automation, document storage and vector search.</p></div>
+        <div class="stack">
+          <div class="stack-item"><div class="stack-icon">✦</div><strong>Google Gemini</strong><span>Embeddings & generation</span></div>
+          <div class="stack-item"><div class="stack-icon">⌘</div><strong>n8n</strong><span>Workflow automation</span></div>
+          <div class="stack-item"><div class="stack-icon">◈</div><strong>Supabase</strong><span>Vector database</span></div>
+          <div class="stack-item"><div class="stack-icon">▤</div><strong>Google Drive</strong><span>Document storage</span></div>
+          <div class="stack-item"><div class="stack-icon">{ }</div><strong>VS Code & Git</strong><span>Development workflow</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:5px">
+      <div class="container">
+        <div class="section-top"><div><div class="kicker">05 / Scope & success</div><h2 class="section-title">What this prototype sets out to prove.</h2></div></div>
+        <div class="scope">
+          <div class="panel"><h3 style="color:var(--green)">Success criteria</h3><ul><li>Documents can be ingested into the vector store.</li><li>Relevant document content can be retrieved for a question.</li><li>The agent responds using retrieved information.</li><li>The assistant clearly says when the documents do not provide an answer.</li></ul></div>
+          <div class="panel"><h3 style="color:var(--orange)">Current scope boundary</h3><ul><li>Working portfolio prototype demonstrating the core workflow.</li><li>Production deployment and access control are outside the current scope.</li><li>Monitoring and evaluation at scale are not included.</li></ul></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span>© 2026 Ganesh Raut · Generative AI & Product Management Portfolio</span><span>Built to demonstrate practical AI product thinking · <a href="https://github.com/ganeshmraut88-rgb/RAG-ai-automation-portfolio" target="_blank" rel="noreferrer">Explore source on GitHub ↗</a></span></div></footer>
+  <script>
+    const messages = document.getElementById('messages');
+    const form = document.getElementById('chatForm');
+    const input = document.getElementById('question');
+    const answers = [
+      {match:/experience|2018|2024|work history|resume/i, text:'Based on the sample resume retrieval shown in the project execution, the experience from 2018 to 2024 includes roles at Saint-Gobain India. The visible result identifies an Assistant Manager role from March 2018 to March 2023 in Mumbai, Maharashtra. The retrieved content also highlights sales performance and customer retention responsibilities.', source:'Ganesh Resume.pdf · retrieved sample'},
+      {match:/technolog|stack|tool|platform/i, text:'The project uses n8n for workflow automation, Google Drive for document storage, Google Gemini for embeddings and language generation, and Supabase as the vector database. VS Code and Git are used for development.', source:'Project brief · technology stack'},
+      {match:/how.*rag|workflow|process|work/i, text:'The solution has two connected workflows. First, the ingestion workflow lists and downloads Google Drive files, extracts and splits their text, generates Gemini embeddings, and stores the chunks in Supabase. Second, the chat workflow receives a question, retrieves relevant chunks from Supabase, and uses a Gemini-powered agent with conversation memory to prepare an answer.', source:'Project brief · solution design'},
+      {match:/supabase|vector|embedding|chunk/i, text:'The ingestion workflow creates embeddings using Google Gemini and inserts document chunks into the Supabase vector store. The supplied Supabase screenshot shows a documents table with content, metadata and embedding columns.', source:'Supabase screenshot · documents table'},
+      {match:/memory|follow.?up|conversation/i, text:'The RAG chat workflow connects Window Buffer Memory to the agent. This helps retain conversational context for follow-up questions during a chat session.', source:'n8n chat workflow screenshot'}
+    ];
+    function addBubble(text, role, source){
+      const bubble=document.createElement('div'); bubble.className='bubble '+role;
+      const label=document.createElement('small'); label.textContent=role==='user'?'YOU':'ASSISTANT · DEMO ANSWER'; bubble.appendChild(label);
+      const body=document.createElement('div'); body.textContent=text; bubble.appendChild(body);
+      if(source){const cite=document.createElement('span');cite.className='source';cite.textContent='↳ '+source;bubble.appendChild(cite)}
+      messages.appendChild(bubble); messages.scrollTop=messages.scrollHeight;
+    }
+    function respond(q){const found=answers.find(a=>a.match.test(q)); if(found){addBubble(found.text,'bot',found.source)}else{addBubble('The static demo does not have a verified answer for that question. In the connected RAG workflow, the assistant should retrieve supporting document content or clearly say that the uploaded documents do not provide the answer.','bot','No matching sample response') }}
+    form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;addBubble(q,'user');input.value='';setTimeout(()=>respond(q),250)});
+    document.querySelectorAll('[data-question]').forEach(btn=>btn.addEventListener('click',()=>{input.value=btn.dataset.question;form.requestSubmit()}));
+  </script>
+</body>
+</html>
